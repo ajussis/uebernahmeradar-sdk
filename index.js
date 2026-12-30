@@ -60,12 +60,12 @@ export class UebernahmeRadarClient {
 
   /** Add an announcement (lead) to a watchlist. */
   addWatchlistMember(watchlistId, { announcementId, note }) {
-    return this._request("POST", `/watchlists/${watchlistId}/members`, { announcementId, note });
+    return this._request("POST", `/watchlists/${encodeURIComponent(watchlistId)}/members`, { announcementId, note });
   }
 
   /** Remove an announcement from a watchlist. */
   removeWatchlistMember(watchlistId, announcementId) {
-    return this._request("DELETE", `/watchlists/${watchlistId}/members/${announcementId}`);
+    return this._request("DELETE", `/watchlists/${encodeURIComponent(watchlistId)}/members/${encodeURIComponent(announcementId)}`);
   }
 
   // ---- Search alerts ---------------------------------------------------
@@ -87,12 +87,12 @@ export class UebernahmeRadarClient {
 
   /** Partially update an alert (any subset of createAlert's fields). */
   updateAlert(alertId, patch) {
-    return this._request("PATCH", `/alerts/${alertId}`, patch);
+    return this._request("PATCH", `/alerts/${encodeURIComponent(alertId)}`, patch);
   }
 
   /** Delete a search alert. */
   deleteAlert(alertId) {
-    return this._request("DELETE", `/alerts/${alertId}`);
+    return this._request("DELETE", `/alerts/${encodeURIComponent(alertId)}`);
   }
 }
 

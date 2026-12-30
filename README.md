@@ -7,7 +7,7 @@ This is an unofficial, open-source convenience wrapper over the public REST API 
 ## Install
 
 ```bash
-npm install uebernahmeradar-sdk
+npm install github:ajussis/uebernahmeradar-sdk
 ```
 
 Or just copy `index.js` — it's one file with no dependencies.
